@@ -1,14 +1,14 @@
 # PaceIQ
 
-A running performance dashboard that tracks your training against a plan and, eventually, uses AI to give coaching feedback based on your real data.
+A running training tracker that pulls in your Strava data, measures it against a training plan, and uses AI to give you coaching feedback.
 
-**Status:** in active development. The app shell and first dashboard components are built. Data is mocked for now.
+**Status:** in active development.
 
 ## Overview
 
-I'm building PaceIQ as the capstone for my IT Front-End Developer degree at Madison College. I wanted one project that pulls together everything from the program in a single product instead of a pile of separate course assignments: React and TypeScript, responsive layout, accessibility, a relational data model, AWS serverless, and Agile process.
+PaceIQ is a portfolio project I'm building to put my front-end and accessibility skills to work on a real, end-to-end product. I wanted something bigger than a course assignment: React and TypeScript, a responsive and accessible UI, a relational data model, AWS serverless, and Agile process all in one app.
 
-It's also something I want to use. I run and train against a structured plan, so I wanted a dashboard that answers a few simple questions at a glance: am I on pace, how does this week compare to the plan, and how has my pace trended over time.
+It's also something I use. I run and train against a structured plan, and I wanted a dashboard that answers a few simple questions at a glance: am I on pace, how does this week compare to the plan, and how has my training trended over time. It's built around my own training first, with the goal of letting any runner connect their Strava account and get the same view.
 
 The build order is on purpose:
 
@@ -16,40 +16,33 @@ The build order is on purpose:
 2. Swap in real run data from the Strava API.
 3. Add AI coaching feedback using the Claude API on top of that real data.
 
-## Planned features
+## Features
 
-- Dashboard with summary metrics, a pace trend chart, weekly mileage (target vs. actual), training phase progress, and recent runs
-- Training plan view with the full week-by-week breakdown
-- Run log with every activity
-- Strava connection so runs sync in automatically
-- AI coach that writes a weekly summary, flags risks like sudden mileage jumps, and suggests adjustments
-- Accessible by design, including text alternatives for charts
+The finished app will include:
 
-## Current progress
-
-What works today:
-
-- Vite, React, and TypeScript project with Tailwind CSS
-- Client-side routing between Dashboard, Training Plan, and Run Log
-- Navigation bar component
-- First metric card components on the dashboard
-
-Everything else is on the roadmap below.
+- A dashboard with summary metrics, a pace trend chart, weekly distance (target vs. actual), training phase progress, and recent runs
+- A training plan view with the full week-by-week breakdown across phases
+- A run log with every activity
+- A Strava connection so runs sync in automatically
+- An AI coach that writes a weekly summary, flags risks like sudden jumps in weekly distance, and suggests adjustments
+- Kilometers or miles, whichever you prefer, switchable at any time
+- Accessibility built in from the start, to WCAG 2.1 AA, including text alternatives for every chart
+- Multi-user support, so any runner can connect their own Strava account
 
 ## Tech stack
 
-| Area | Technology | Status |
-| --- | --- | --- |
-| Framework | React 19, TypeScript, Vite | In use |
-| Styling | Tailwind CSS v4 | In use |
-| Routing | React Router 7 | In use |
-| Linting | ESLint | In use |
-| Charts | Recharts | Planned |
-| Interactive components | shadcn/ui | Planned |
-| Backend | AWS Lambda, API Gateway, DynamoDB | Planned |
-| Data source | Strava API (OAuth) | Planned |
-| AI | Claude API | Planned |
-| Hosting and CI/CD | AWS Amplify | Planned |
+| Area | Technology |
+| --- | --- |
+| Framework | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Charts | Recharts |
+| Interactive components | shadcn/ui |
+| Backend | AWS Lambda, API Gateway, DynamoDB |
+| Data source | Strava API (OAuth) |
+| AI | Claude API |
+| Hosting and CI/CD | AWS Amplify |
+| Linting | ESLint |
 
 ## Getting started
 
@@ -70,34 +63,13 @@ Other scripts:
 - `npm run lint` runs ESLint
 - `npm run preview` serves the production build locally
 
-## Project structure
-
-```
-src/
-  components/   reusable UI pieces (NavBar, MetricCard)
-  pages/        route-level views (Dashboard, TrainingPlan, RunLog)
-  App.tsx       router and page layout
-  main.tsx      app entry point
-```
-
-## Roadmap
-
-- [ ] Dashboard on mock data (in progress)
-- [ ] Strava integration
-- [ ] AI coach
-- [ ] Data layer: ERD, normalized schema, DynamoDB table design
-- [ ] AWS backend and authentication
-- [ ] Testing and a full accessibility audit
-- [ ] Deployment, documentation, and a project write-up
-
-Further out, I'd like to add a public landing page and a "Connect with Strava" login so any runner can see their own stats, not just me.
-
 ## Design decisions
 
 - **Single-page app.** This is a dashboard for logged-in users, so SEO doesn't matter and fast client-side navigation is a plus.
-- **Multi-user data model from the start.** Runs and training plan weeks carry a user id, even though only one user exists for now. Adding it later would mean migrating data and rewriting queries.
-- **Own components for presentation, a library for behavior.** Simple display pieces like metric cards are written by hand. Interactive pieces like tables and dialogs will use shadcn/ui so keyboard and screen reader behavior comes built in.
-- **Accessibility as a goal, not an afterthought.** The target is WCAG AA, and charts will always have a text or table equivalent.
+- **Multi-user data model from the start.** Runs and training plan weeks carry a user id, even while only one user exists. Adding it later would mean migrating data and rewriting queries.
+- **One unit stored, any unit displayed.** Distances are stored in a single unit and converted when they're shown, so switching between kilometers and miles never touches the underlying data.
+- **Own components for presentation, a library for behavior.** Simple display pieces like metric cards are written by hand. Interactive pieces like tables and dialogs use shadcn/ui so keyboard and screen reader behavior comes built in.
+- **Accessibility as a requirement, not an afterthought.** My background is in WCAG testing, so I'm holding my own app to that standard, and charts always get a text or table equivalent.
 
 ## How I'm managing the work
 
@@ -105,4 +77,4 @@ I track the project on a Kanban board with five columns: Could Do, Plan to Do, D
 
 ## Author
 
-Shaun ([@Khaun02](https://github.com/Khaun02))
+Shaun Khang. [Portfolio](https://skhang.dev) · [LinkedIn](https://www.linkedin.com/in/shaunkhang/) · [GitHub](https://github.com/Khaun02)
